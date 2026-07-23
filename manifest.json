@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Template Copier",
+  "version": "1.0.0",
+  "description": "Save prompt templates, copy a detail from any page, and apply the filled-in prompt into a text field on another tab.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Prompt Template Copier"
+  }
+}
