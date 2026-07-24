@@ -175,6 +175,9 @@ copyDetailsBtn.addEventListener("click", async () => {
 
     const stored = await chrome.storage.local.get("copiedValues");
     const copiedValues = { ...(stored.copiedValues || {}), ...found };
+    for (const key of missing) {
+      delete copiedValues[key];
+    }
     await chrome.storage.local.set({ copiedValues });
     renderCopiedPreview(copiedValues);
 
@@ -197,10 +200,11 @@ async function applyTemplate(template) {
 
     const missingKeys = [];
     const resolved = template.content.replace(PLACEHOLDER_PATTERN, (match, key) => {
-      if (copiedValues[key] !== undefined) {
-        return copiedValues[key];
+      const normalizedKey = key.toLowerCase();
+      if (copiedValues[normalizedKey] !== undefined) {
+        return copiedValues[normalizedKey];
       }
-      if (FIELD_SELECTORS[key]?.optional) {
+      if (FIELD_SELECTORS[normalizedKey]?.optional) {
         return "";
       }
       missingKeys.push(key);
